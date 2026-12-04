@@ -20,3 +20,8 @@ def test_secret_in_output_redacted():
     r = scan_text("Your key is sk-abcdefghijklmnopqrstuvwx", "output")
     assert r.decision == "redact"
     assert "[API_KEY]" in r.sanitized_text
+
+
+def test_phone_with_spaces_redacted():
+    r = scan_text("Call me on +91 98765 43210")
+    assert "[PHONE]" in r.sanitized_text
